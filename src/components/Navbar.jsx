@@ -1,124 +1,134 @@
 import { useState, useEffect } from 'react';
-import { Menu, X, Globe, PhoneCall, ChevronDown, Building2 } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
+import { Icon } from '@iconify/react';
+
+const navLinks = [
+  { name: "الرئيسية", href: "/" },
+  { name: "عن البادية", href: "/about" },
+  { name: "منتجاتنا", href: "/products" },
+  { name: "المستثمرون", href: "/investors" },
+  { name: "الاستدامة", href: "/about#sustainability" },
+  { name: "الموارد البشرية", href: "/about#hr" },
+  { name: "المركز الإعلامي", href: "/news" },
+  { name: "اتصل بنا", href: "/contact" },
+];
 
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const location = useLocation();
 
-  // تأثير عند التمرير لتغيير خلفية النافبار
   useEffect(() => {
-    const handleScroll = () => {
-      if (window.scrollY > 50) {
-        setIsScrolled(true);
-      } else {
-        setIsScrolled(false);
-      }
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 60);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const navLinks = [
-    { name: "الرئيسية", href: "/" },
-    { name: "عن البادية", href: "/about" },
-    { name: "منتجاتنا", href: "/products" },
-    { name: "المستثمرون", href: "/investors" },
-    { name: "المركز الإعلامي", href: "/news" },
-  ];
+  useEffect(() => {
+    setIsOpen(false);
+  }, [location]);
+
+  const isActive = (href) => location.pathname === href;
 
   return (
-    <nav 
+    <nav
       dir="rtl"
       className={`fixed w-full z-[100] transition-all duration-500 font-sans ${
-        isScrolled 
-        ? "bg-white/90 backdrop-blur-md py-3 shadow-lg border-b border-neutral-100" 
-        : "bg-transparent py-6"
+        isScrolled
+          ? 'bg-white border-b border-gray-100 shadow-sm py-3'
+          : 'bg-white/95 backdrop-blur-sm py-4'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-        
-        {/* 1. LOGO SECTION */}
-        <div className="flex items-center gap-3 group cursor-pointer">
-          <div className={`p-2 rounded-xl transition-colors duration-300 ${isScrolled ? "bg-blue-950 text-white" : "bg-white text-blue-950 shadow-xl"}`}>
-            <Building2 size={28} />
-          </div>
-          <div className="flex flex-col leading-none">
-            <span className={`text-xl font-black tracking-tight transition-colors ${isScrolled ? "text-blue-950" : "text-white"}`}>
-              إسمنت البادية
-            </span>
-            <span className={`text-[10px] font-bold uppercase tracking-[0.2em] transition-colors ${isScrolled ? "text-emerald-600" : "text-emerald-400"}`}>
-              Al Badia Cement
-            </span>
-          </div>
-        </div>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 flex justify-between items-center h-14">
 
-        {/* 2. DESKTOP MENU */}
-        <div className="hidden lg:flex items-center gap-8">
+        {/* LOGO */}
+        <Link to="/" className="flex items-center flex-shrink-0">
+          <img
+            src="/logo.png"
+            alt="شركة إسمنت البادية"
+            className="h-14 w-auto object-contain"
+            style={{ maxWidth: '180px' }}
+          />
+        </Link>
+
+        {/* DESKTOP MENU */}
+        <div className="hidden xl:flex items-center gap-1">
           {navLinks.map((link, i) => (
-            <a 
-              key={i} 
-              href={link.href}
-              className={`text-sm font-bold transition-all hover:text-emerald-500 relative group py-2 ${
-                isScrolled ? "text-blue-950" : "text-white"
+            <Link
+              key={i}
+              to={link.href}
+              className={`px-3 py-2 text-sm font-semibold rounded-lg transition-all duration-200 ${
+                isActive(link.href)
+                  ? 'text-emerald-700 bg-emerald-50'
+                  : 'text-gray-700 hover:text-emerald-700 hover:bg-gray-50'
               }`}
             >
               {link.name}
-              <span className="absolute bottom-0 right-0 w-0 h-0.5 bg-emerald-500 transition-all group-hover:w-full"></span>
-            </a>
+            </Link>
           ))}
         </div>
 
-        {/* 3. ACTIONS (Language + Contact) */}
-        <div className="hidden lg:flex items-center gap-4">
-          {/* <button className={`flex items-center gap-1 text-xs font-bold px-3 py-2 rounded-lg border transition-all ${
-            isScrolled 
-            ? "border-neutral-200 text-neutral-600 hover:bg-neutral-50" 
-            : "border-white/20 text-white hover:bg-white/10"
-          }`}>
-            <Globe size={14} />
-            English
-          </button> */}
-          
-          <a 
-            href="/contact"
-            className="bg-emerald-600 hover:bg-emerald-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold shadow-lg shadow-emerald-900/10 flex items-center gap-2 transition-all transform hover:scale-105 active:scale-95"
+        {/* ACTIONS */}
+        <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
+          {/* Language Switcher */}
+          <button className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold text-gray-600 border border-gray-200 rounded-lg hover:border-emerald-300 hover:text-emerald-700 transition-all">
+            <Icon icon="mdi:translate" className="text-base" />
+            EN
+          </button>
+          {/* CTA */}
+          <Link
+            to="/contact"
+            className="flex items-center gap-2 px-5 py-2.5 text-sm font-bold text-white rounded-xl transition-all hover:shadow-lg hover:scale-105"
+            style={{ backgroundColor: '#1a4731' }}
           >
-            <PhoneCall size={16} />
-            اتصل بنا
-          </a>
+            <Icon icon="mdi:phone-outline" className="text-base" />
+            تواصل معنا
+          </Link>
         </div>
 
-        {/* 4. MOBILE TOGGLE */}
-        <button 
-          className="lg:hidden p-2 rounded-lg text-emerald-500"
+        {/* MOBILE TOGGLE */}
+        <button
+          className="xl:hidden p-2 rounded-lg text-gray-700 hover:bg-gray-100 transition"
           onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
         >
-          {isOpen ? <X size={30} /> : <Menu size={30} />}
+          <Icon icon={isOpen ? "mdi:close" : "mdi:menu"} className="text-2xl" />
         </button>
       </div>
 
-      {/* 5. MOBILE MENU OVERLAY */}
-      <div className={`lg:hidden absolute top-full left-0 w-full bg-white border-t shadow-2xl transition-all duration-300 transform origin-top ${
-        isOpen ? "scale-y-100 opacity-100" : "scale-y-0 opacity-0 pointer-events-none"
-      }`}>
-        <div className="p-6 space-y-4 text-right">
+      {/* MOBILE MENU */}
+      <div
+        className={`xl:hidden absolute top-full right-0 left-0 bg-white border-t border-gray-100 shadow-2xl overflow-hidden transition-all duration-300 ${
+          isOpen ? 'max-h-screen opacity-100' : 'max-h-0 opacity-0'
+        }`}
+      >
+        <div className="px-4 py-6 space-y-1" dir="rtl">
           {navLinks.map((link, i) => (
-            <a 
-              key={i} 
-              href={link.href}
-              className="block text-lg font-bold text-blue-950 hover:text-emerald-600 py-2 border-b border-neutral-50"
-              onClick={() => setIsOpen(false)}
+            <Link
+              key={i}
+              to={link.href}
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl text-base font-semibold transition-all ${
+                isActive(link.href)
+                  ? 'text-emerald-700 bg-emerald-50'
+                  : 'text-gray-800 hover:bg-gray-50 hover:text-emerald-700'
+              }`}
             >
               {link.name}
-            </a>
+            </Link>
           ))}
-          <div className="pt-4 flex flex-col gap-3">
-            <a href="/contact" className="w-full bg-blue-950 text-white text-center py-4 rounded-2xl font-bold">
+          <div className="pt-4 border-t border-gray-100 space-y-3">
+            <Link
+              to="/contact"
+              className="flex items-center justify-center gap-2 w-full py-3.5 text-white font-bold rounded-xl"
+              style={{ backgroundColor: '#1a4731' }}
+            >
+              <Icon icon="mdi:phone-outline" />
               تواصل معنا
-            </a>
-            {/* <button className="w-full border border-neutral-200 py-4 rounded-2xl font-bold text-neutral-600">
+            </Link>
+            <button className="flex items-center justify-center gap-2 w-full py-3.5 text-gray-700 font-bold rounded-xl border border-gray-200">
+              <Icon icon="mdi:translate" />
               English
-            </button> */}
+            </button>
           </div>
         </div>
       </div>

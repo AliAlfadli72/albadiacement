@@ -1,181 +1,267 @@
-import { Phone, Mail, MapPin, Clock, Send, MessageSquare, Headphones, Building2, Users } from 'lucide-react';
+import { useState } from 'react';
+import { Icon } from '@iconify/react';
+
+const departments = [
+  { icon: 'mdi:store-outline', name: 'قسم المبيعات', email: 'sales@albadia-cement.com', phone: '+963 11 000 0001', desc: 'للاستفسار عن المنتجات والأسعار وطلبات الاقتباس' },
+  { icon: 'mdi:chart-line', name: 'علاقات المستثمرين', email: 'ir@albadia-cement.com', phone: '+963 11 000 0002', desc: 'للاستفسارات المالية والمساهمين والتقارير الرسمية' },
+  { icon: 'mdi:account-group-outline', name: 'الموارد البشرية', email: 'hr@albadia-cement.com', phone: '+963 11 000 0003', desc: 'للتواصل حول الوظائف والتدريب والتيقف الوظيفي' },
+  { icon: 'mdi:help-circle-outline', name: 'الاستفسارات العامة', email: 'info@albadia-cement.com', phone: '+963 11 000 0000', desc: 'للتواصل العام والملاحظات والاقتراحات' },
+];
 
 export default function Contact() {
-  const contactMethods = [
-    { 
-      icon: <Phone className="w-6 h-6" />, 
-      title: "اتصل بنا", 
-      details: "+963 11 000 0000", 
-      sub: "متاحون من 8 صباحاً - 4 مساءً",
-      color: "text-blue-600 bg-blue-50"
-    },
-    { 
-      icon: <Mail className="w-6 h-6" />, 
-      title: "البريد الإلكتروني", 
-      details: "info@albadia-cement.com", 
-      sub: "نرد خلال 24 ساعة عمل",
-      color: "text-emerald-600 bg-emerald-50"
-    },
-    { 
-      icon: <MapPin className="w-6 h-6" />, 
-      title: "المقر الرئيسي", 
-      details: "دمشق، أوتوستراد المزة", 
-      sub: "بناء البادية، الطابق الخامس",
-      color: "text-amber-600 bg-amber-50"
-    }
-  ];
+  const [form, setForm] = useState({ name: '', email: '', phone: '', subject: '', department: '', message: '' });
+  const [submitted, setSubmitted] = useState(false);
 
-  const departments = [
-    { name: "إدارة المبيعات", email: "sales@albadia.com", icon: <Building2 size={18} /> },
-    { name: "الدعم التقني للمشاريع", email: "tech@albadia.com", icon: <Headphones size={18} /> },
-    { name: "علاقات المستثمرين", email: "investors@albadia.com", icon: <Users size={18} /> },
-    { name: "الموارد البشرية", email: "hr@albadia.com", icon: <MessageSquare size={18} /> },
-  ];
+  const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
 
   return (
-    <div className="bg-white text-neutral-900 font-sans" dir="rtl">
+    <div className="bg-white text-gray-900 overflow-x-hidden" dir="rtl" style={{ fontFamily: "'Cairo', sans-serif" }}>
 
-      {/* 1. HEADER - Modern Minimalist */}
-      <section className="relative py-24 bg-blue-950 text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?q=80&w=2069" alt="Office" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative z-10 max-w-5xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-6xl font-black mb-6 tracking-tight font-arabic">تواصل معنا</h1>
-          <p className="text-xl text-blue-100/80 max-w-2xl mx-auto font-light leading-relaxed">
-            فريقنا المتخصص مستعد دائماً لتقديم المشورة الفنية وتلبية احتياجاتكم الإنشائية في أي وقت.
+      {/* PAGE HERO */}
+      <section className="relative pt-40 pb-24" style={{ backgroundColor: '#0f2d1e' }}>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(10,30,20,0.97) 0%, rgba(15,45,30,0.88) 100%)' }} />
+        <div className="absolute inset-0 opacity-5"
+          style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '30px 30px' }} />
+        <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-semibold mb-6"
+            style={{ borderColor: 'rgba(52,211,153,0.3)', color: '#34d399', backgroundColor: 'rgba(52,211,153,0.08)' }}>
+            <Icon icon="mdi:phone-outline" />
+            اتصل بنا
+          </div>
+          <h1 className="font-black text-white mb-5" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15 }}>
+            تواصل مع فريقنا
+          </h1>
+          <p className="text-emerald-100 leading-loose mx-auto" style={{ maxWidth: '550px' }}>
+            نحن هنا لمساعدتك. سواء كنت عميلاً أو مستثمراً أو شريكاً محتملاً — فريقنا في خدمتك.
           </p>
         </div>
       </section>
 
-      {/* 2. CONTACT CARDS - Quick Access */}
-      <section className="relative -mt-16 z-20 px-6 max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-3 gap-6">
-          {contactMethods.map((method, i) => (
-            <div key={i} className="bg-white p-8 rounded-3xl shadow-xl border border-neutral-100 flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300">
-              <div className={`${method.color} p-4 rounded-2xl mb-6 group-hover:scale-110 transition-transform`}>
-                {method.icon}
-              </div>
-              <h3 className="text-lg font-bold text-blue-950 mb-2">{method.title}</h3>
-              <p className="text-xl font-bold text-neutral-800 mb-1" dir="ltr">{method.details}</p>
-              <p className="text-sm text-neutral-500 font-light">{method.sub}</p>
-            </div>
-          ))}
-        </div>
-      </section>
+      {/* CONTACT INFO + FORM */}
+      <section className="py-24 px-6">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-12 gap-16">
 
-      {/* 3. MAIN CONTACT SECTION - Form & Departments */}
-      <section className="py-24 px-6 max-w-7xl mx-auto grid lg:grid-cols-12 gap-16">
-        
-        {/* FORM SIDE */}
-        <div className="lg:col-span-7 bg-neutral-50 p-8 md:p-12 rounded-[2.5rem] border border-neutral-200">
-          <div className="mb-10 text-right">
-            <h2 className="text-3xl font-bold text-blue-950 mb-4 font-arabic">أرسل استفسارك</h2>
-            <p className="text-neutral-500 font-light italic">سيتم توجيه رسالتك للقسم المختص فوراً.</p>
-          </div>
+          {/* LEFT: Company Info */}
+          <div className="lg:col-span-5 space-y-10">
 
-          <form className="space-y-6">
-            <div className="grid md:grid-cols-2 gap-6">
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-blue-950 mr-2">الاسم الكامل</label>
-                <input type="text" placeholder="مثلاً: سامر الأحمد" className="w-full bg-white border border-neutral-200 p-4 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all" />
-              </div>
-              <div className="space-y-2">
-                <label className="text-sm font-bold text-blue-950 mr-2">البريد الإلكتروني</label>
-                <input type="email" placeholder="example@mail.com" className="w-full bg-white border border-neutral-200 p-4 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all" dir="ltr" />
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-blue-950 mr-2">الموضوع</label>
-              <select className="w-full bg-white border border-neutral-200 p-4 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none appearance-none transition-all">
-                <option>طلب عروض أسعار</option>
-                <option>استشارة فنية</option>
-                <option>وظائف شاغرة</option>
-                <option>أخرى</option>
-              </select>
-            </div>
-
-            <div className="space-y-2">
-              <label className="text-sm font-bold text-blue-950 mr-2">الرسالة</label>
-              <textarea placeholder="كيف يمكننا مساعدتك؟" rows="5" className="w-full bg-white border border-neutral-200 p-4 rounded-2xl focus:ring-2 focus:ring-emerald-500 outline-none transition-all"></textarea>
-            </div>
-
-            <button className="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-5 rounded-2xl shadow-lg shadow-emerald-100 flex items-center justify-center gap-3 transition-all transform hover:scale-[1.02]">
-              <Send size={20} />
-              إرسال الرسالة
-            </button>
-          </form>
-        </div>
-
-        {/* INFO SIDE */}
-        <div className="lg:col-span-5 flex flex-col">
-          <div className="mb-10">
-            <h2 className="text-3xl font-bold text-blue-950 mb-8 font-arabic text-right">أقسام الشركة المباشرة</h2>
-            <div className="space-y-4">
-              {departments.map((dept, i) => (
-                <div key={i} className="flex items-center justify-between p-5 bg-white border border-neutral-100 rounded-2xl hover:border-blue-200 hover:bg-blue-50/50 transition-all group">
-                  <div className="flex items-center gap-4">
-                    <div className="w-10 h-10 bg-blue-50 text-blue-600 rounded-xl flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                      {dept.icon}
+            {/* Company Details */}
+            <div>
+              <div className="section-label mb-5">معلومات الاتصال</div>
+              <div className="space-y-5">
+                {[
+                  {
+                    icon: 'mdi:map-marker-outline',
+                    label: 'العنوان',
+                    val: 'الجمهورية العربية السورية — المنطقة الصناعية، المبنى الإداري الرئيسي',
+                  },
+                  {
+                    icon: 'mdi:phone-outline',
+                    label: 'الهاتف الرئيسي',
+                    val: '+963 11 000 0000',
+                    ltr: true,
+                  },
+                  {
+                    icon: 'mdi:fax',
+                    label: 'الفاكس',
+                    val: '+963 11 000 0001',
+                    ltr: true,
+                  },
+                  {
+                    icon: 'mdi:email-outline',
+                    label: 'البريد الإلكتروني',
+                    val: 'info@albadia-cement.com',
+                  },
+                  {
+                    icon: 'mdi:clock-outline',
+                    label: 'ساعات العمل',
+                    val: 'الأحد – الخميس: 8:00 ص – 5:00 م',
+                  },
+                ].map((item, i) => (
+                  <div key={i} className="flex items-start gap-4 p-5 rounded-2xl" style={{ backgroundColor: '#f8f9f7' }}>
+                    <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ backgroundColor: 'rgba(5,150,105,0.1)', color: '#059669' }}>
+                      <Icon icon={item.icon} className="text-xl" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-blue-950 text-sm">{dept.name}</h4>
-                      <p className="text-xs text-neutral-500" dir="ltr">{dept.email}</p>
+                      <p className="text-xs font-bold text-gray-400 mb-0.5">{item.label}</p>
+                      <p className="font-semibold text-gray-800 text-sm" dir={item.ltr ? 'ltr' : undefined}>{item.val}</p>
                     </div>
                   </div>
-                  <button className="text-blue-400 hover:text-blue-700">
-                    <Mail size={18} />
+                ))}
+              </div>
+            </div>
+
+            {/* Map Placeholder */}
+            <div>
+              <div className="section-label mb-5">الموقع الجغرافي</div>
+              <div
+                className="h-64 rounded-2xl flex items-center justify-center border border-gray-100 overflow-hidden relative"
+                style={{ backgroundColor: '#f0f4f0' }}
+              >
+                <div className="text-center">
+                  <Icon icon="mdi:map-marker-radius-outline" className="text-5xl mb-2" style={{ color: '#1a4731' }} />
+                  <p className="font-semibold text-gray-600 text-sm">عرض الخريطة</p>
+                  <p className="text-xs text-gray-400">سوريا — المنطقة الصناعية</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* RIGHT: Contact Form */}
+          <div className="lg:col-span-7">
+            <div className="section-label mb-5">أرسل رسالة</div>
+
+            {submitted ? (
+              <div className="h-full flex items-center justify-center">
+                <div className="text-center space-y-5 py-16">
+                  <div className="w-20 h-20 rounded-full flex items-center justify-center mx-auto" style={{ backgroundColor: 'rgba(5,150,105,0.1)' }}>
+                    <Icon icon="mdi:check-circle-outline" className="text-4xl" style={{ color: '#059669' }} />
+                  </div>
+                  <h3 className="text-2xl font-black" style={{ color: '#1a4731' }}>تم إرسال رسالتك بنجاح!</h3>
+                  <p className="text-gray-500">سيتواصل معك فريقنا المختص في أقرب وقت ممكن.</p>
+                  <button
+                    onClick={() => setSubmitted(false)}
+                    className="btn-primary mx-auto"
+                  >
+                    <Icon icon="mdi:email-outline" />
+                    إرسال رسالة أخرى
                   </button>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          {/* MAP / LOCATION VIEW */}
-          <div className="mt-auto relative rounded-[2.5rem] overflow-hidden h-72 border border-neutral-200 shadow-inner group">
-            <div className="absolute inset-0 bg-neutral-200 flex flex-col items-center justify-center text-neutral-500 gap-3">
-              <MapPin size={40} className="text-emerald-500 animate-bounce" />
-              <p className="font-bold">عرض على خرائط Google</p>
-              <div className="absolute inset-0 bg-black/5 group-hover:bg-transparent transition-colors pointer-events-none"></div>
-              <img 
-                src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?q=80&w=800" 
-                className="absolute inset-0 w-full h-full object-cover opacity-30 grayscale" 
-                alt="Map Preview"
-              />
-            </div>
-            <a href="#" className="absolute bottom-6 left-6 right-6 bg-white py-3 rounded-xl text-center text-sm font-bold shadow-xl text-blue-950 hover:bg-neutral-50 transition-colors">
-              فتح الخرائط
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* 4. OFFICE HOURS BANNER */}
-      <section className="bg-neutral-50 py-12 border-t border-neutral-200">
-        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
-          <div className="flex items-center gap-4">
-            <div className="p-3 bg-white rounded-full shadow-sm text-emerald-600">
-              <Clock />
-            </div>
-            <div>
-              <p className="text-sm text-neutral-500">ساعات العمل الرسمية</p>
-              <p className="font-bold text-blue-950">الأحد - الخميس: 08:00 صباحاً - 04:30 مساءً</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4">
-            <div className="flex -space-x-3 rtl:space-x-reverse">
-              {[1, 2, 3].map(i => (
-                <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-neutral-300">
-                  <img src={`https://i.pravatar.cc/100?img=${i+10}`} className="rounded-full" alt="Staff" />
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-2">الاسم الكامل *</label>
+                    <input
+                      name="name"
+                      required
+                      value={form.name}
+                      onChange={handleChange}
+                      placeholder="الاسم الكامل"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                      style={{ fontFamily: "'Cairo', sans-serif" }}
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-2">البريد الإلكتروني *</label>
+                    <input
+                      name="email"
+                      type="email"
+                      required
+                      value={form.email}
+                      onChange={handleChange}
+                      placeholder="your@email.com"
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                      dir="ltr"
+                    />
+                  </div>
                 </div>
-              ))}
-            </div>
-            <p className="text-sm font-medium text-neutral-600">فريق الدعم متاح الآن لمساعدتك</p>
+
+                <div className="grid sm:grid-cols-2 gap-5">
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-2">رقم الهاتف</label>
+                    <input
+                      name="phone"
+                      value={form.phone}
+                      onChange={handleChange}
+                      placeholder="+963 ..."
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                      dir="ltr"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-bold text-gray-700 mb-2">القسم المعني</label>
+                    <select
+                      name="department"
+                      value={form.department}
+                      onChange={handleChange}
+                      className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 bg-white"
+                      style={{ fontFamily: "'Cairo', sans-serif" }}
+                    >
+                      <option value="">اختر القسم</option>
+                      <option>المبيعات</option>
+                      <option>علاقات المستثمرين</option>
+                      <option>الموارد البشرية</option>
+                      <option>الاستفسارات العامة</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-gray-700 mb-2">موضوع الرسالة *</label>
+                  <input
+                    name="subject"
+                    required
+                    value={form.subject}
+                    onChange={handleChange}
+                    placeholder="موضوع رسالتك"
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100"
+                    style={{ fontFamily: "'Cairo', sans-serif" }}
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-sm font-bold text-gray-700 mb-2">الرسالة *</label>
+                  <textarea
+                    name="message"
+                    required
+                    rows={6}
+                    value={form.message}
+                    onChange={handleChange}
+                    placeholder="اكتب رسالتك هنا..."
+                    className="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm outline-none transition-all focus:border-emerald-400 focus:ring-2 focus:ring-emerald-100 resize-none"
+                    style={{ fontFamily: "'Cairo', sans-serif" }}
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="btn-primary w-full justify-center py-4 text-base"
+                >
+                  <Icon icon="mdi:send-outline" className="text-lg" />
+                  إرسال الرسالة
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>
 
+      {/* DEPARTMENTS */}
+      <section className="py-24 px-6" style={{ backgroundColor: '#f8f9f7' }}>
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <div className="section-label mx-auto mb-4" style={{ justifyContent: 'center' }}>أقسامنا</div>
+            <h2 className="font-black" style={{ fontSize: 'clamp(1.5rem, 2.5vw, 2.25rem)', color: '#1a4731' }}>تواصل مع القسم المناسب</h2>
+          </div>
+          <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
+            {departments.map((dept, i) => (
+              <div key={i} className="premium-card text-right group">
+                <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-5 transition-all group-hover:scale-110"
+                  style={{ backgroundColor: 'rgba(26,71,49,0.07)', color: '#1a4731' }}>
+                  <Icon icon={dept.icon} className="text-2xl" />
+                </div>
+                <h3 className="font-black text-gray-900 mb-2">{dept.name}</h3>
+                <p className="text-gray-500 text-xs leading-relaxed mb-5">{dept.desc}</p>
+                <div className="space-y-2 border-t border-gray-100 pt-4">
+                  <a href={`mailto:${dept.email}`} className="flex items-center gap-2 text-xs text-gray-500 hover:text-emerald-600 transition-colors">
+                    <Icon icon="mdi:email-outline" className="text-sm flex-shrink-0" style={{ color: '#059669' }} />
+                    {dept.email}
+                  </a>
+                  <a href={`tel:${dept.phone}`} className="flex items-center gap-2 text-xs text-gray-500 hover:text-emerald-600 transition-colors" dir="ltr">
+                    <Icon icon="mdi:phone-outline" className="text-sm flex-shrink-0" style={{ color: '#059669' }} />
+                    {dept.phone}
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

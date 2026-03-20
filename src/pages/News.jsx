@@ -1,187 +1,218 @@
-import { Calendar, ArrowLeft, Bell, Newspaper, Users, Globe } from 'lucide-react';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Icon } from '@iconify/react';
+
+const newsItems = [
+  {
+    id: 1,
+    title: 'إسمنت البادية تعلن نتائجها المالية للربع الأول 2026',
+    date: '15 مارس 2026',
+    category: 'الشؤون المالية',
+    excerpt: 'أعلنت شركة إسمنت البادية عن نتائجها المالية للربع الأول بنمو ملحوظ في الإيرادات والطاقة الإنتاجية مقارنة بالفترة ذاتها من عام 2025، وهو ما يعكس التعافي التدريجي للسوق الإنشائية السورية.',
+    image: '/investors.webp',
+    icon: 'mdi:chart-line',
+    featured: true,
+  },
+  {
+    id: 2,
+    title: 'تدشين خط إنتاج جديد بتقنيات حديثة وصديقة للبيئة',
+    date: '02 مارس 2026',
+    category: 'العمليات',
+    excerpt: 'دشّنت شركة إسمنت البادية خطاً إنتاجياً جديداً يعتمد أحدث تقنيات الإنتاج الصناعي الصديق للبيئة، مما يرفع الطاقة الإنتاجية الإجمالية بنسبة ملحوظة.',
+    image: '/hero.webp',
+    icon: 'mdi:factory',
+    featured: false,
+  },
+  {
+    id: 3,
+    title: 'شراكة استراتيجية لدعم مشاريع إعادة الإعمار',
+    date: '20 فبراير 2026',
+    category: 'الشراكات',
+    excerpt: 'أبرمت إسمنت البادية شراكة استراتيجية مع كبرى شركات المقاولات السورية لتوفير الإسمنت لمشاريع إعادة الإعمار في المناطق التي تشهد تطويراً متسارعاً.',
+    image: '/about.webp',
+    icon: 'mdi:handshake',
+    featured: false,
+  },
+  {
+    id: 4,
+    title: 'إسمنت البادية تحصل على جائزة الجودة الصناعية 2025',
+    date: '10 يناير 2026',
+    category: 'الجوائز',
+    excerpt: 'حصلت الشركة على جائزة التميز الصناعي لعام 2025 تقديراً لجهودها في تطوير معايير الجودة والالتزام بالمواصفات الدولية في صناعة الإسمنت.',
+    image: '/hr.webp',
+    icon: 'mdi:trophy-outline',
+    featured: false,
+  },
+  {
+    id: 5,
+    title: 'الشركة تطلق برنامج المسؤولية الاجتماعية لعام 2026',
+    date: '02 يناير 2026',
+    category: 'المسؤولية الاجتماعية',
+    excerpt: 'أعلنت إسمنت البادية عن إطلاق برنامجها السنوي للمسؤولية الاجتماعية المتضمن مبادرات في التعليم، ودعم ذوي الاحتياجات الخاصة، وتشجيع التشغيل المحلي.',
+    image: '/sustainability.webp',
+    icon: 'mdi:heart-outline',
+    featured: false,
+  },
+  {
+    id: 6,
+    title: 'تحديث منظومة السلامة المهنية في المصنع الرئيسي',
+    date: '15 ديسمبر 2025',
+    category: 'السلامة',
+    excerpt: 'أنجزت الشركة تحديثاً شاملاً لمنظومة السلامة المهنية في المصنع الرئيسي بما يشمل أنظمة إنذار متطورة ومعدات حماية فردية من أعلى المستويات.',
+    image: '/about.webp',
+    icon: 'mdi:hard-hat',
+    featured: false,
+  },
+];
+
+const categories = ['الكل', 'الشؤون المالية', 'العمليات', 'الشراكات', 'الجوائز', 'المسؤولية الاجتماعية', 'السلامة'];
 
 export default function News() {
-  const news = [
-    {
-      title: "إعلان نتائج الربع الأول لعام 2026: نمو قياسي في الأرباح",
-      date: "12 مارس 2026",
-      category: "أخبار مالية",
-      image: "https://images.unsplash.com/photo-1543286386-713bcd534a77?q=80&w=800",
-      desc: "حققت شركة إسمنت البادية قفزة نوعية في إيراداتها بنسبة نمو بلغت 15% مقارنة بالعام الماضي، مما يعكس كفاءة العمليات التشغيلية.",
-    },
-    {
-      title: "توسعة الخط الإنتاجي الثالث بأحدث التقنيات الألمانية",
-      date: "5 فبراير 2026",
-      category: "توسعة",
-      image: "https://images.unsplash.com/photo-1581094288338-2314dddb7903?q=80&w=800",
-      desc: "بدأ الفريق الهندسي بتركيب أنظمة تحكم ذكية تهدف لزيادة الطاقة الإنتاجية للمصنع بمقدار 500 ألف طن سنوياً.",
-    },
-    {
-      title: "مشاركة متميزة في معرض 'ليبني' الدولي للبناء 2026",
-      date: "20 يناير 2026",
-      category: "فعاليات",
-      image: "https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800",
-      desc: "استعرضت الشركة حلولها المبتكرة للإسمنت الأخضر الصديق للبيئة وسط إشادة واسعة من كبار المطورين العقاريين.",
-    },
-    {
-      title: "إطلاق استراتيجية 'البادية الخضراء' للاستدامة البيئية",
-      date: "10 ديسمبر 2025",
-      category: "استدامة",
-      image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?q=80&w=800",
-      desc: "مبادرة وطنية شاملة لتقليل الانبعاثات الكربونية في مصانعنا بنسبة 20% بحلول عام 2030 من خلال الطاقة البديلة.",
-    },
-    {
-      title: "انعقاد الجمعية العمومية والموافقة على توزيع الأرباح",
-      date: "2 نوفمبر 2025",
-      category: "إعلانات",
-      image: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=800",
-      desc: "صادقت الجمعية العمومية على تقرير مجلس الإدارة ووافقت على توزيع أرباح نقدية مجزية للمساهمين عن السنة المالية المنتهية.",
-    },
-    {
-      title: "حصول مختبراتنا على شهادة الآيزو العالمية للجودة",
-      date: "15 أكتوبر 2025",
-      category: "إنجازات",
-      image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800",
-      desc: "تأكيداً على التزامنا بأعلى المعايير، حصلت مختبرات ضبط الجودة في الشركة على اعتماد ISO 17025 العالمي.",
-    },
-  ];
+  const [activeCategory, setActiveCategory] = useState('الكل');
+
+  const filtered = activeCategory === 'الكل'
+    ? newsItems
+    : newsItems.filter(n => n.category === activeCategory);
+
+  const featured = filtered.find(n => n.featured) || filtered[0];
+  const rest = filtered.filter(n => n.id !== featured?.id);
 
   return (
-    <div className="bg-neutral-50 text-neutral-900 font-sans" dir="rtl">
+    <div className="bg-white text-gray-900 overflow-x-hidden" dir="rtl" style={{ fontFamily: "'Cairo', sans-serif" }}>
 
-      {/* 1. DYNAMIC HEADER */}
-      <section className="relative py-28 bg-blue-950 text-white overflow-hidden">
-        <div className="absolute top-0 left-0 w-full h-full">
-           <div className="absolute inset-0 bg-gradient-to-b from-blue-950/80 to-blue-950 z-10"></div>
-           <img src="https://images.unsplash.com/photo-1504333638930-c8787321eee0?q=80&w=2000" className="w-full h-full object-cover opacity-30" alt="News BG" />
-        </div>
-        
-        <div className="relative z-20 max-w-5xl mx-auto px-6 text-center">
-          <div className="flex justify-center mb-6">
-            <span className="p-3 bg-emerald-500/20 rounded-2xl border border-emerald-500/30 text-emerald-400">
-              <Newspaper size={32} />
-            </span>
+      {/* PAGE HERO */}
+      <section className="relative pt-40 pb-24" style={{ backgroundColor: '#0f2d1e' }}>
+        <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, rgba(10,30,20,0.97) 0%, rgba(15,45,30,0.88) 100%)' }} />
+        <div className="absolute inset-0 opacity-5"
+          style={{ backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`, backgroundSize: '30px 30px' }} />
+        <div className="relative z-10 max-w-4xl mx-auto text-center px-6">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border text-sm font-semibold mb-6"
+            style={{ borderColor: 'rgba(52,211,153,0.3)', color: '#34d399', backgroundColor: 'rgba(52,211,153,0.08)' }}>
+            <Icon icon="mdi:newspaper-variant-outline" />
+            المركز الإعلامي
           </div>
-          <h1 className="text-4xl md:text-6xl font-black mb-6 tracking-tight">المركز الإعلامي</h1>
-          <p className="text-xl text-blue-100/80 max-w-2xl mx-auto font-light leading-relaxed">
-            ابقَ على اطلاع دائم بآخر التطورات، الإعلانات الرسمية، وقصص النجاح في شركة إسمنت البادية.
+          <h1 className="font-black text-white mb-5" style={{ fontSize: 'clamp(2.5rem, 5vw, 4rem)', lineHeight: 1.15 }}>
+            آخر الأخبار والفعاليات
+          </h1>
+          <p className="text-emerald-100 leading-loose mx-auto" style={{ maxWidth: '550px' }}>
+            تابع أحدث مستجدات وإنجازات شركة إسمنت البادية والقطاع الإنشائي السوري.
           </p>
         </div>
       </section>
 
-      {/* 2. FILTER BAR - Modern Pill Design */}
-      <section className="sticky top-0 z-30 bg-white/80 backdrop-blur-md border-b border-neutral-200 py-6 px-6">
-        <div className="max-w-7xl mx-auto flex gap-3 justify-center overflow-x-auto no-scrollbar">
-          {["الكل", "أخبار الشركة", "النتائج المالية", "الاستدامة", "الفعاليات"].map((cat, i) => (
-            <button
-              key={i}
-              className={`whitespace-nowrap px-6 py-2 rounded-full text-sm font-bold transition-all ${
-                i === 0 ? "bg-emerald-600 text-white shadow-lg shadow-emerald-200" : "bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
-              }`}
-            >
-              {cat}
-            </button>
-          ))}
+      {/* CATEGORY FILTER */}
+      <section className="py-8 px-6 border-b border-gray-100 sticky top-16 bg-white z-50">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-2 flex-wrap">
+            {categories.map((cat, i) => (
+              <button
+                key={i}
+                onClick={() => setActiveCategory(cat)}
+                className="px-4 py-2 rounded-lg text-sm font-semibold transition-all"
+                style={activeCategory === cat
+                  ? { backgroundColor: '#1a4731', color: 'white' }
+                  : { backgroundColor: '#f8f9f7', color: '#374151' }
+                }
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 3. NEWS GRID - Magazine Style */}
-      <section className="py-20 px-6 max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
+      {/* FEATURED + GRID */}
+      <section className="py-16 px-6">
+        <div className="max-w-7xl mx-auto">
 
-          {news.map((item, i) => (
-            <article
-              key={i}
-              className="group bg-white rounded-3xl overflow-hidden border border-neutral-200 hover:border-emerald-500/50 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(0,0,0,0.05)] flex flex-col"
-            >
-              {/* Image with Overlay */}
-              <div className="relative h-64 overflow-hidden">
-                <img
-                  src={item.image}
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                  alt={item.title}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
-                <div className="absolute bottom-4 right-4">
-                  <span className="bg-emerald-600 text-white text-[10px] uppercase tracking-widest font-bold px-3 py-1 rounded-md shadow-lg">
-                    {item.category}
+          {/* FEATURED ARTICLE */}
+          {featured && (
+            <div className="grid lg:grid-cols-2 gap-10 mb-14 p-0 rounded-3xl overflow-hidden border border-gray-100 shadow-sm" style={{ backgroundColor: '#f8f9f7' }}>
+              <div className="relative overflow-hidden" style={{ minHeight: '380px' }}>
+                <img src={featured.image} alt={featured.title} className="w-full h-full object-cover" loading="lazy" decoding="async" style={{ position: 'absolute', inset: 0 }} />
+                <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
+                <div className="absolute top-5 right-5">
+                  <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white" style={{ backgroundColor: '#059669' }}>
+                    {featured.category}
                   </span>
                 </div>
               </div>
-
-              {/* Content */}
-              <div className="p-8 flex flex-col flex-grow">
-                <div className="flex items-center gap-2 text-neutral-400 text-xs mb-4">
-                  <Calendar size={14} />
-                  <span>{item.date}</span>
+              <div className="p-10 flex flex-col justify-center text-right">
+                <span className="text-xs font-bold px-3 py-1.5 rounded-full inline-flex items-center gap-1.5 self-start mb-5"
+                  style={{ backgroundColor: 'rgba(26,71,49,0.08)', color: '#1a4731' }}>
+                  <Icon icon="mdi:star-outline" className="text-sm" />
+                  الخبر المميز
+                </span>
+                <div className="flex items-center gap-2 text-gray-400 text-xs mb-3">
+                  <Icon icon="mdi:calendar-outline" />
+                  {featured.date}
                 </div>
-
-                <h3 className="font-bold text-xl mb-4 text-blue-950 group-hover:text-emerald-700 transition-colors leading-snug">
-                  {item.title}
-                </h3>
-
-                <p className="text-neutral-600 text-sm mb-6 line-clamp-3 font-light leading-relaxed">
-                  {item.desc}
-                </p>
-
-                <div className="mt-auto pt-6 border-t border-neutral-100">
-                  <button className="flex items-center gap-2 text-emerald-600 font-bold text-sm group/btn">
-                    تفاصيل الخبر
-                    <ArrowLeft size={16} className="group-hover/btn:-translate-x-2 transition-transform" />
-                  </button>
+                <h2 className="font-black text-gray-900 mb-4 leading-snug" style={{ fontSize: '1.6rem' }}>{featured.title}</h2>
+                <p className="text-gray-600 leading-loose text-sm flex-1">{featured.excerpt}</p>
+                <div className="flex items-center gap-2 mt-6 font-bold" style={{ color: '#1a4731', fontSize: '0.9rem' }}>
+                  <Icon icon="mdi:arrow-left" />
+                  اقرأ المزيد
                 </div>
               </div>
-            </article>
-          ))}
-
-        </div>
-
-        {/* PAGINATION (UI) */}
-        <div className="mt-16 flex justify-center gap-2">
-            {[1, 2, 3].map(n => (
-                <button key={n} className={`w-10 h-10 rounded-xl flex items-center justify-center font-bold text-sm ${n === 1 ? 'bg-blue-950 text-white' : 'bg-white border border-neutral-200 text-neutral-600 hover:bg-neutral-50'}`}>
-                    {n}
-                </button>
-            ))}
-        </div>
-      </section>
-
-      {/* 4. NEWSLETTER / ALERT CTA */}
-      <section className="py-24 px-6 bg-blue-950 relative overflow-hidden">
-        <div className="absolute right-0 bottom-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl -mb-48 -mr-48"></div>
-        
-        <div className="max-w-4xl mx-auto bg-white rounded-[2.5rem] p-10 md:p-16 shadow-2xl relative z-10 flex flex-col md:flex-row items-center gap-10">
-          <div className="flex-1 text-right">
-            <div className="flex items-center gap-3 mb-4 text-emerald-600">
-                <Bell className="animate-ring" />
-                <span className="font-bold uppercase tracking-wider text-sm">خدمة الإشعارات</span>
             </div>
-            <h2 className="text-3xl font-bold text-blue-950 mb-4">
-              ابقَ أول من يعلم
-            </h2>
-            <p className="text-neutral-500 font-light">
-              اشترك في نشرتنا البريدية لتصلك آخر الإعلانات الرسمية والتقارير المالية مباشرة إلى بريدك الإلكتروني.
-            </p>
+          )}
+
+          {/* NEWS GRID */}
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-7">
+            {rest.map((item) => (
+              <div
+                key={item.id}
+                className="bg-white rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl hover:border-emerald-200 transition-all duration-300 group flex flex-col cursor-pointer"
+              >
+                <div className="h-52 relative overflow-hidden">
+                  <img src={item.image} alt={item.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" loading="lazy" decoding="async" />
+                  <div className="absolute inset-0" style={{ background: 'linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 60%)' }} />
+                  <div className="absolute top-4 right-4">
+                    <span className="text-xs font-bold px-3 py-1.5 rounded-full text-white" style={{ backgroundColor: '#059669' }}>
+                      {item.category}
+                    </span>
+                  </div>
+                </div>
+                <div className="p-7 flex-1 flex flex-col text-right">
+                  <div className="flex items-center gap-2 text-gray-400 text-xs mb-3">
+                    <Icon icon="mdi:calendar-outline" className="text-sm" />
+                    {item.date}
+                  </div>
+                  <h3 className="font-black text-gray-900 text-lg leading-snug mb-3 flex-1 group-hover:text-emerald-700 transition-colors">{item.title}</h3>
+                  <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 mb-5">{item.excerpt}</p>
+                  <div className="flex items-center gap-2 text-sm font-bold transition-all group-hover:gap-3" style={{ color: '#1a4731' }}>
+                    <Icon icon="mdi:arrow-left" className="transition-transform group-hover:-translate-x-1" />
+                    اقرأ المزيد
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
 
-          <div className="flex-1 w-full">
-            <form className="flex flex-col sm:flex-row gap-3">
-              <input 
-                type="email" 
-                placeholder="بريدك الإلكتروني" 
-                className="flex-grow px-6 py-4 rounded-2xl bg-neutral-100 border-none focus:ring-2 focus:ring-emerald-500 outline-none"
-              />
-              <button className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 rounded-2xl font-bold shadow-lg shadow-emerald-200 transition-all">
-                اشترك الآن
-              </button>
-            </form>
-            <p className="text-[10px] text-neutral-400 mt-4 text-center">
-                نحن نحترم خصوصيتك. يمكنك إلغاء الاشتراك في أي وقت.
-            </p>
+          {/* Load More */}
+          <div className="text-center mt-14">
+            <button className="btn-secondary">
+              <Icon icon="mdi:refresh" />
+              تحميل المزيد من الأخبار
+            </button>
           </div>
         </div>
       </section>
 
+      {/* MEDIA KIT */}
+      <section className="py-20 px-6" style={{ backgroundColor: '#f8f9f7' }}>
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="section-label mx-auto mb-4" style={{ justifyContent: 'center' }}>الصحافة والإعلام</div>
+          <h2 className="font-black mb-4" style={{ fontSize: '2rem', color: '#1a4731' }}>هل أنت من وسائل الإعلام؟</h2>
+          <p className="text-gray-500 mb-8 mx-auto max-w-lg">
+            للاستفسارات الإعلامية أو طلب الصور والبيانات الصحفية والمقابلات، تواصل مع قسم العلاقات العامة.
+          </p>
+          <Link to="/contact" className="btn-primary">
+            <Icon icon="mdi:email-outline" />
+            تواصل مع العلاقات العامة
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
